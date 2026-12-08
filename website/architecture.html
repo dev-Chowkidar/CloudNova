@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | Team 6 Cloud Showcase</title>
+<meta name="description" content="How Amazon CloudFront and a private Amazon S3 bucket deliver this site.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bucket" viewBox="0 0 24 24"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7l2 12c.2 1 2.7 2 6 2s5.8-1 6-2l2-12"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="34" height="34">Team 6 Cloud</a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav id="menu" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="architecture.html" aria-current="page">Architecture</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap"><h1>Architecture</h1><p class="lead">A browser never talks to S3 directly. Pick a scenario to see the path a request takes.</p></div></section>
+<section class="alt"><div class="wrap">
+<div class="modes" role="group" aria-label="Cache scenario"><button class="mode hit on" data-mode="hit" aria-pressed="true">Cache hit</button><button class="mode miss" data-mode="miss" aria-pressed="false">Cache miss</button></div>
+<div class="flow hit" id="flow">
+<div class="node"><svg class="ic"><use href="#i-user"/></svg><b>User Browser</b><small>Requests the page</small></div>
+<div class="link l1"><span>HTTPS</span></div>
+<div class="node mid"><svg class="ic"><use href="#i-globe"/></svg><b>Amazon CloudFront</b><small>Edge cache</small></div>
+<div class="link l2"><span class="lab-hit">not needed</span><span class="lab-miss">fetch via OAC</span></div>
+<div class="node origin"><svg class="ic"><use href="#i-bucket"/></svg><b>Amazon S3 Bucket</b><small>Private origin, ap-south-1</small></div>
+</div>
+<div class="grid g2 steps">
+<ol class="card" id="steps-hit"><li>The user requests the website.</li><li>CloudFront receives the request.</li><li>CloudFront checks its cache and finds the file.</li><li>The file is served from the edge location over HTTPS. S3 is not contacted.</li></ol>
+<ol class="card" id="steps-miss" hidden><li>The user requests the website.</li><li>CloudFront receives the request.</li><li>CloudFront checks its cache and does not find the file.</li><li>CloudFront retrieves it from the private S3 origin using Origin Access Control.</li><li>S3 returns the file.</li><li>CloudFront caches it and delivers it over HTTPS.</li></ol>
+<div class="card"><h3 id="mode-title">Cache hit: fastest path</h3><p id="mode-text">The edge already holds the file, so the response is quick and S3 is not contacted.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Key settings</h2><p class="sub">The choices that make this setup safe and cheap to run.</p>
+<ul class="kv">
+<li><b>Private bucket:</b> Block Public Access is on and S3 static website hosting stays off.</li>
+<li><b>Origin Access Control:</b> the bucket policy allows only our CloudFront distribution to read objects.</li>
+<li><b>HTTPS:</b> the viewer protocol policy redirects HTTP to HTTPS, using CloudFront's default certificate.</li>
+<li><b>Default root object:</b> index.html.</li>
+<li><b>Error pages:</b> 403 and 404 responses return /404.html.</li>
+<li><b>Updates:</b> after uploading new files, an invalidation clears the old cached copies.</li>
+<li><b>Custom domain:</b> described in the report only. No domain, Route 53 or ACM is used.</li>
+</ul></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="30" height="30">Team 6 Cloud</a><p>A static website hosted from a private Amazon S3 bucket and delivered by Amazon CloudFront.</p></div>
+<nav aria-label="Footer"><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="architecture.html">Architecture</a><a href="contact.html">Contact</a></nav>
+<div><b>Built with</b><p>HTML5, CSS3, JavaScript, Amazon S3, Amazon CloudFront, Origin Access Control</p></div>
+</div><p class="wrap legal">&copy; 2026 Team 6. Academic project for educational purposes only.</p></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

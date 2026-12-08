@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home | Team 6 Cloud Showcase</title>
+    <meta
+      name="description"
+      content="Team 6 Cloud Showcase: a static website served from a private S3 bucket through CloudFront."
+    />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-bucket" viewBox="0 0 24 24">
+        <path
+          d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7l2 12c.2 1 2.7 2 6 2s5.8-1 6-2l2-12"
+        />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"
+        />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="index.html"
+          ><img
+            src="assets/images/logo.svg"
+            alt=""
+            width="34"
+            height="34"
+          />Team 6 Cloud</a
+        >
+        <button
+          class="burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="menu" aria-label="Main">
+          <a href="index.html" aria-current="page">Home</a
+          ><a href="about.html">About</a
+          ><a href="architecture.html">Architecture</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="wrap hero-in">
+          <div>
+            <span class="badge">STATIC HOSTING ON AWS</span>
+            <h1>Team 6 Cloud Showcase</h1>
+            <p class="lead">
+              Six students, one project: a website stored in a private Amazon S3
+              bucket and delivered worldwide over HTTPS by Amazon CloudFront.
+              This site is the demo.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="architecture.html"
+                >See how it works</a
+              ><a class="btn ghost" href="about.html">Meet the team</a>
+            </div>
+          </div>
+          <svg
+            class="art"
+            viewBox="0 0 420 340"
+            role="img"
+            aria-label="A cloud connected to network nodes"
+          >
+            <defs>
+              <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22d3ee" />
+                <stop offset="1" stop-color="#2f6bff" />
+              </linearGradient>
+            </defs>
+            <g stroke="#2f6bff" stroke-opacity=".5" stroke-dasharray="4 6">
+              <path
+                d="M210 170 70 70M210 170 350 60M210 170 60 270M210 170 360 280M210 170 210 20"
+              />
+            </g>
+            <g fill="#0b1430" stroke="#22d3ee" stroke-width="2">
+              <circle class="pulse" cx="70" cy="70" r="14" />
+              <circle class="pulse d2" cx="350" cy="60" r="14" />
+              <circle class="pulse d3" cx="60" cy="270" r="14" />
+              <circle class="pulse d4" cx="360" cy="280" r="14" />
+              <circle class="pulse d2" cx="210" cy="20" r="12" />
+            </g>
+            <path
+              d="M150 215a38 38 0 0 1-3-75 55 55 0 0 1 104-12 45 45 0 0 1 19 87z"
+              fill="rgba(47,107,255,.15)"
+              stroke="url(#cg)"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+            <text
+              x="210"
+              y="187"
+              text-anchor="middle"
+              fill="#e6edff"
+              font-size="16"
+              font-weight="700"
+            >
+              Team 6
+            </text>
+          </svg>
+        </div>
+      </section>
+      <section class="alt">
+        <div class="wrap">
+          <h2>What we built</h2>
+          <p class="sub">Three AWS pieces, each with one job.</p>
+          <div class="grid g3">
+            <article class="card hover">
+              <svg class="ic"><use href="#i-bucket" /></svg>
+              <h3>Private S3 bucket</h3>
+              <p>
+                Our files live in the Mumbai region (ap-south-1) with Block
+                Public Access on. Nobody can open the bucket directly.
+              </p>
+            </article>
+            <article class="card hover">
+              <svg class="ic"><use href="#i-globe" /></svg>
+              <h3>CloudFront distribution</h3>
+              <p>
+                CloudFront is the only front door. It caches pages at edge
+                locations and fetches from S3 only when needed.
+              </p>
+            </article>
+            <article class="card hover">
+              <svg class="ic"><use href="#i-lock" /></svg>
+              <h3>HTTPS and OAC</h3>
+              <p>
+                Visitors are redirected to HTTPS on the default cloudfront.net
+                address. Origin Access Control lets only CloudFront read the
+                bucket.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <h2>What you can explore</h2>
+          <p class="sub">Every page here is a plain static file.</p>
+          <div class="grid g3">
+            <a class="card hover" href="about.html"
+              ><h3>About</h3>
+              <p>The six team members and what each one built.</p></a
+            >
+            <a class="card hover" href="architecture.html"
+              ><h3>Architecture</h3>
+              <p>An interactive look at cache hits and cache misses.</p></a
+            >
+            <a class="card hover" href="contact.html"
+              ><h3>Contact</h3>
+              <p>How to reach the team by email.</p></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html"
+            ><img
+              src="assets/images/logo.svg"
+              alt=""
+              width="30"
+              height="30"
+            />Team 6 Cloud</a
+          >
+          <p>
+            A static website hosted from a private Amazon S3 bucket and
+            delivered by Amazon CloudFront.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="architecture.html">Architecture</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+        <div>
+          <b>Built with</b>
+          <p>
+            HTML5, CSS3, JavaScript, Amazon S3, Amazon CloudFront, Origin Access
+            Control
+          </p>
+        </div>
+      </div>
+      <p class="wrap legal">
+        &copy; 2026 Team 6. Academic project for educational purposes only.
+      </p>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

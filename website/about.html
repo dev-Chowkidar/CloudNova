@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | Team 6 Cloud Showcase</title>
+    <meta
+      name="description"
+      content="The six members of Team 6 and their roles."
+    />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-bucket" viewBox="0 0 24 24">
+        <path
+          d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7l2 12c.2 1 2.7 2 6 2s5.8-1 6-2l2-12"
+        />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"
+        />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="index.html"
+          ><img
+            src="assets/images/logo.svg"
+            alt=""
+            width="34"
+            height="34"
+          />Team 6 Cloud</a
+        >
+        <button
+          class="burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="menu" aria-label="Main">
+          <a href="index.html">Home</a
+          ><a href="about.html" aria-current="page">About</a
+          ><a href="architecture.html">Architecture</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <h1>About the team</h1>
+          <p class="lead">
+            Six members, six clear roles. Each person owns one part of the
+            pipeline from code to cloud.
+          </p>
+        </div>
+      </section>
+      <section class="alt">
+        <div class="wrap">
+          <div class="grid g3">
+            <article class="card hover">
+              <span class="role">Prasun Bhowmick</span>
+              <h3>Frontend Developer</h3>
+              <p>Builds all HTML, CSS and JavaScript pages.</p>
+            </article>
+            <article class="card hover">
+              <span class="role">Nilabha Mukherjee</span>
+              <h3>S3 &amp; Permissions Engineer</h3>
+              <p>
+                Created the private bucket, uploaded the files and applied the
+                OAC bucket policy.
+              </p>
+            </article>
+            <article class="card hover">
+              <span class="role">Omkar Das</span>
+              <h3>CloudFront Engineer</h3>
+              <p>
+                Set up the distribution, Origin Access Control, caching and
+                error responses.
+              </p>
+            </article>
+            <article class="card hover">
+              <span class="role">Manjish Ghatak</span>
+              <h3>IAM, Cost-Guard and Security Engineer</h3>
+              <p>
+                Works with Pratik on IAM users with MFA and the budget alert,
+                and also handles HTTPS settings and security headers.
+              </p>
+            </article>
+            <article class="card hover">
+              <span class="role">Pratik Rout</span>
+              <h3>IAM, Cost-Guard and Security Engineer</h3>
+              <p>
+                Works with Manjish on IAM users with MFA, the budget alert and
+                keeping the account within the Free Plan.
+              </p>
+            </article>
+            <article class="card hover">
+              <span class="role">Priti Roy</span>
+              <h3>QA, Security &amp; Performance</h3>
+              <p>
+                Tested caching, security and performance, and collected the
+                evidence.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html"
+            ><img
+              src="assets/images/logo.svg"
+              alt=""
+              width="30"
+              height="30"
+            />Team 6 Cloud</a
+          >
+          <p>
+            A static website hosted from a private Amazon S3 bucket and
+            delivered by Amazon CloudFront.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="architecture.html">Architecture</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+        <div>
+          <b>Built with</b>
+          <p>
+            HTML5, CSS3, JavaScript, Amazon S3, Amazon CloudFront, Origin Access
+            Control
+          </p>
+        </div>
+      </div>
+      <p class="wrap legal">
+        &copy; 2026 Team 6. Academic project for educational purposes only.
+      </p>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
