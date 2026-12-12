@@ -1,30 +1,28 @@
-# Cloud Showcase
+# CloudNova
 
-Static website hosting on AWS using a private Amazon S3 bucket and Amazon CloudFront with Origin Access Control (OAC).
+A static website hosted with **AWS Amplify Hosting** and served over HTTPS.
 
 ## Overview
 
-- Private S3 bucket in ap-south-1 (Mumbai), Block Public Access ON
-- CloudFront distribution is the only public entry point
-- HTTPS using the default *.cloudfront.net certificate
-- No custom domain, no Route 53, no ACM (paper design in the report only)
+- Plain HTML5, CSS3 and JavaScript, with no frameworks
+- Deployed by uploading a .zip file to AWS Amplify Hosting (no Git connection and no build step)
+- Served over HTTPS on the default web address that Amplify provides
+- Amplify app region: Asia Pacific (Mumbai)
+- No custom domain or database added
 
-Live URL: (to be added after Step 8)
+Live URL: (add after deployment)
 
-## Team
+## Pages
 
-| Member | Name | Role |
-|---|---|---|
-| M1 | Prasun Bhowmick | Frontend Developer |
-| M2 | Manjish Ghatak | IAM, Cost-Guard and Security Headers Engineer |
-| M3 | Pratik Rout | IAM, Cost-Guard and Security Headers Engineer |
-| M4 | Nilabha Mukherjee | S3 and Permissions Engineer |
-| M5 | Omkar Das | CloudFront Engineer |
-| M6 | Priti Roy | QA, Security and Performance Lead |
+- index.html: home page
+- about.html: the team
+- architecture.html: how the site is hosted and delivered
+- contact.html: contact by email
+- 404.html: custom error page
 
 ## Repository structure
 
-    website/    the static site (uploaded to S3)
+    website/    the static site (zipped and uploaded to Amplify)
       css/
       js/
       assets/images/
@@ -32,13 +30,24 @@ Live URL: (to be added after Step 8)
       screenshots/    evidence for the report
       diagrams/       architecture diagram
 
-## Rules
+## Team
 
-- Run git pull before you start work and before every push.
-- M1 edits website/ only. M6 edits docs/ and README.md.
-- Never commit passwords, access keys or .csv credential files.
+| Member | Name | Role |
+|---|---|---|
+| M1 | Prasun Bhowmick | Frontend |
+| M2 | Nilabha Mukherjee | Deployment |
+| M3 | Omkar Das | Security Analyst |
+| M4 | Manjish Ghatak | Cloud Account Manager |
+| M5 | Pratik Rout | Cloud Account Manager |
+| M6 | Priti Roy | Performance Review |
 
-## Status
+## How to update the live site
 
-- [x] Step 0: Account preparation
-- [ ] Step 1: Repository and structure
+1. Edit the files in the website folder.
+2. Select everything inside the folder and zip it, so that index.html is at the top level of the zip.
+3. Upload the zip as a new deployment in the Amplify console.
+
+## Notes
+
+- Our first plan used a private S3 bucket with CloudFront. AWS account verification blocked CloudFront, so we deployed with Amplify Hosting instead.
+- Never commit passwords, access keys or credential files.
