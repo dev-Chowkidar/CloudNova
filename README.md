@@ -10,7 +10,7 @@ A static website hosted with **AWS Amplify Hosting** and served over HTTPS.
 - Amplify app region: Asia Pacific (Mumbai)
 - No custom domain or database added
 
-Live URL: (add after deployment)
+Live URL: https://cloudnova.amplify.app
 
 ## Pages
 
@@ -49,5 +49,5 @@ Live URL: (add after deployment)
 
 ## Notes
 
-- Our first plan used a private S3 bucket with CloudFront. AWS account verification blocked CloudFront, so we deployed with Amplify Hosting instead.
+- Our first plan used a private S3 bucket with CloudFront. AWS account verification for CloudFront was unsuccessful, so we deployed with Amplify Hosting instead.
 - Never commit passwords, access keys or credential files.
